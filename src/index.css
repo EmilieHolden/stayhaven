@@ -1,1 +1,151 @@
 @import "tailwindcss";
+
+@theme {
+  /* ---------- Fonts ---------- */
+  --font-aboreto: "Aboreto", system-ui;
+  --font-arapey: "Arapey", serif;
+  --font-work: "Work Sans", sans-serif;
+
+  /* ---------- Forest (primary) ---------- */
+  --color-forest-50: #f3f8f5;
+  --color-forest-100: #e5f0ea;
+  --color-forest-200: #cddfd3;
+  --color-forest-300: #afc8b8;
+  --color-forest-400: #8fad9c;
+  --color-forest-500: #73927f;
+  --color-forest-600: #597765;
+  --color-forest-700: #405d4c;
+  --color-forest-800: #2c4638;
+  --color-forest-900: #1e3326;
+  --color-forest-950: #0d1f15;
+
+  /* ---------- Copper (accent) ---------- */
+  --color-copper-50: #fff6ec;
+  --color-copper-100: #ffe9d6;
+  --color-copper-200: #f9d2ac;
+  --color-copper-300: #edb47d;
+  --color-copper-400: #d79452;
+  --color-copper-500: #c27e36;
+  --color-copper-600: #9e5d02;
+  --color-copper-700: #7b4800;
+  --color-copper-800: #5d3500;
+  --color-copper-900: #402400;
+  --color-copper-950: #291400;
+
+  /* ---------- Mustard (warmth / warning) ---------- */
+  --color-mustard-50: #fdf8e5;
+  --color-mustard-100: #fceec3;
+  --color-mustard-200: #ead9a3;
+  --color-mustard-300: #ccb363;
+  --color-mustard-400: #c1a23c;
+  --color-mustard-500: #a58600;
+  --color-mustard-600: #856c00;
+  --color-mustard-700: #675300;
+  --color-mustard-800: #4f3e00;
+  --color-mustard-900: #352b00;
+  --color-mustard-950: #221a00;
+
+  /* ---------- Garnet (error) ---------- */
+  --color-garnet-50: #fff5f2;
+  --color-garnet-100: #fee7e0;
+  --color-garnet-200: #fdccbb;
+  --color-garnet-300: #fba98b;
+  --color-garnet-400: #e88766;
+  --color-garnet-500: #cc6946;
+  --color-garnet-600: #ae4d2b;
+  --color-garnet-700: #8f3511;
+  --color-garnet-800: #762809;
+  --color-garnet-900: #501400;
+  --color-garnet-950: #350900;
+
+  /* ---------- Dust (cool neutral) ---------- */
+  --color-dust-50: #f7f7f7;
+  --color-dust-100: #e9eeed;
+  --color-dust-200: #d4dbda;
+  --color-dust-300: #b8c4c2;
+  --color-dust-400: #9aa8a6;
+  --color-dust-500: #7e8d8b;
+  --color-dust-600: #6f7d7b;
+  --color-dust-700: #4c5857;
+  --color-dust-800: #384241;
+  --color-dust-900: #232d2b;
+  --color-dust-950: #131b1b;
+
+  /* ---------- Sand (warm neutral) ---------- */
+  --color-sand-50: #fbf7f2;
+  --color-sand-100: #f1ece8;
+  --color-sand-200: #ded8d5;
+  --color-sand-300: #c5c0bd;
+  --color-sand-400: #a8a3a1;
+  --color-sand-500: #8d8885;
+  --color-sand-600: #736e6b;
+  --color-sand-700: #595451;
+  --color-sand-800: #443f3c;
+  --color-sand-900: #2f2a28;
+  --color-sand-950: #1d1916;
+
+  /* ---------- Blue (info)  ---------- */
+  --color-blue-50: #f1f8ff;
+  --color-blue-100: #dff0ff;
+  --color-blue-200: #bfddf9;
+  --color-blue-300: #9ac7ee;
+  --color-blue-400: #77abd8;
+  --color-blue-500: #588fbc;
+  --color-blue-600: #3d74a0;
+  --color-blue-700: #275981;
+  --color-blue-800: #164264;
+  --color-blue-900: #072d4a;
+  --color-blue-950: #031c31;
+
+  /* ---------- Semantic tokens ---------- MÅ REVIDERES*/
+  --color-background: var(--color-sand-50);
+  --color-surface: #ffffff;
+  --color-border: var(--color-sand-200);
+
+  --color-text: var(--color-sand-950);
+  --color-text-muted: var(--color-sand-700);
+  --color-text-placeholder: var(--color-sand-600);
+  --color-text-inverse: var(--color-sand-50);
+
+  --color-primary: var(--color-forest-900);
+  --color-primary-hover: var(--color-forest-800);
+  --color-on-primary: var(--color-mustard-100);
+
+  --color-accent: var(--color-copper-500);
+  --color-accent-text: var(--color-copper-700);
+
+  /* ---------- Feedback: bg / border / text ---------- */
+  --color-error-bg: var(--color-garnet-50);
+  --color-error-border: var(--color-garnet-300);
+  --color-error-text: var(--color-garnet-800);
+
+  --color-warning-bg: var(--color-mustard-50);
+  --color-warning-border: var(--color-mustard-300);
+  --color-warning-text: var(--color-mustard-800);
+
+  --color-success-bg: var(--color-forest-50);
+  --color-success-border: var(--color-forest-300);
+  --color-success-text: var(--color-forest-800);
+
+  --color-info-bg: var(--color-blue-50);
+  --color-info-border: var(--color-blue-300);
+  --color-info-text: var(--color-blue-800);
+
+  --color-note-bg: var(--color-sand-50);
+  --color-note-border: var(--color-sand-300);
+  --color-note-text: var(--color-sand-950);
+}
+
+layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-work);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-arapey);
+  }
+}
