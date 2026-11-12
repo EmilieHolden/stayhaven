@@ -136,7 +136,7 @@
   --color-note-text: var(--color-sand-950);
 }
 
-layer base {
+@layer base {
   body {
     background-color: var(--color-background);
     color: var(--color-text);
