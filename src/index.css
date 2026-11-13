@@ -98,14 +98,15 @@
   --color-blue-950: #031c31;
 
   /* ---------- Semantic tokens ---------- MÅ REVIDERES*/
-  --color-background: var(--color-sand-50);
-  --color-surface: #ffffff;
+  --color-background: #fff;
+  --color-surface: #fff;
   --color-border: var(--color-sand-200);
 
   --color-text: var(--color-sand-950);
   --color-text-muted: var(--color-sand-700);
   --color-text-placeholder: var(--color-sand-600);
   --color-text-inverse: var(--color-sand-50);
+  --color-text-logo: var(--color-forest-900);
 
   --color-primary: var(--color-forest-900);
   --color-primary-hover: var(--color-forest-800);
@@ -141,6 +142,11 @@
     background-color: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-work);
+  }
+
+  .logo {
+    font-family: var(--font-aboreto);
+    color: var(--color-text-logo);
   }
 
   h1,
