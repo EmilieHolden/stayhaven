@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client"
 import { createBrowserRouter, RouterProvider } from "react-router"
 import "./index.css"
 
-import Layout from "./components/Layout"
+import Layout from "./Layout"
 import HomeView from "./views/HomeView"
 import VenueView from "./views/VenueView"
 import LoginView from "./views/LoginView"
