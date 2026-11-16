@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router"
-import Hero from "../components/Hero"
 import VenueGrid from "../components/VenueGrid"
+import Hero from "../components/Hero"
 
 export default function HomeView() {
   const [searchParams] = useSearchParams()
