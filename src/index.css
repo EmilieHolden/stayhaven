@@ -6,6 +6,17 @@
   --font-arapey: "Arapey", serif;
   --font-work: "Work Sans", sans-serif;
 
+  /* ---------- Radius ---------- */
+  --radius-card: 20px; /* hero box, venue cards */
+  --radius-image: 14px; /* images inside cards */
+
+  /* ---------- Spacing ---------- */
+  --spacing-gutter: 1rem;
+  --spacing-gutter-lg: 3.5rem;
+  --container-content: 42rem;
+  --radius-card: 20px;
+  --radius-image: 14px;
+
   /* ---------- Forest (primary) ---------- */
   --color-forest-50: #f3f8f5;
   --color-forest-100: #e5f0ea;
@@ -101,11 +112,13 @@
   --color-background: #fff;
   --color-surface: #fff;
   --color-border: var(--color-sand-200);
+  --color-input: #fff;
 
   --color-text: var(--color-sand-950);
   --color-text-muted: var(--color-sand-700);
   --color-text-placeholder: var(--color-sand-600);
   --color-text-inverse: var(--color-sand-50);
+  --color-text-inverse-muted: var(--color-copper-300);
   --color-text-logo: var(--color-forest-900);
 
   --color-primary: var(--color-forest-900);
