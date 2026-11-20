@@ -23,4 +23,20 @@ export type Venue = {
     zip: string | null
     country: string | null
   }
+  owner?: Profile
+  bookings?: []
+}
+
+export type Profile = {
+  name: string
+  email: string
+  bio: string | null
+  avatar: Media | null
+}
+
+export type Booking = {
+  id: string
+  dateFrom: string
+  dateTo: string
+  guests: number
 }
