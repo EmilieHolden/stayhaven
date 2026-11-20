@@ -28,3 +28,8 @@ export function searchVenues(
   })
   return apiFetch<Venue[]>(`/holidaze/venues/search?${params}`, { signal })
 }
+
+export function getVenue(id: string, signal?: AbortSignal) {
+  const params = new URLSearchParams({ _owner: "true", _bookings: "true" })
+  return apiFetch<Venue>(`/holidaze/venues/${id}?${params}`, { signal })
+}
