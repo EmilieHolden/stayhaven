@@ -15,6 +15,16 @@ export type ApiResponse<T> = {
   meta: PaginationMeta
 }
 
+export class ApiError extends Error {
+  status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.name = "ApiError"
+    this.status = status
+  }
+}
+
 export async function apiFetch<T>(
   path: string,
   options: RequestInit = {}
@@ -32,8 +42,9 @@ export async function apiFetch<T>(
   const json = await response.json().catch(() => null)
 
   if (!response.ok) {
-    throw new Error(
-      json?.errors?.[0]?.message ?? `Request failed (${response.status})`
+    throw new ApiError(
+      json?.errors?.[0]?.message ?? `Request failed (${response.status})`,
+      response.status
     )
   }
 

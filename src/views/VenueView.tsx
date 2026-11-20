@@ -5,6 +5,8 @@ import { getVenue } from "../api/venues"
 import { formatPrice } from "../utils/format"
 import type { Venue } from "../types/venue"
 import Rating from "../components/Rating"
+import { ApiError } from "../api/client"
+import NotFoundView from "./NotFoundView"
 
 type Status = "loading" | "success" | "error"
 
@@ -18,6 +20,7 @@ function VenueDetails({ id }: { id: string }) {
   const [status, setStatus] = useState<Status>("loading")
   const [error, setError] = useState("")
   const [activeImage, setActiveImage] = useState(0)
+  const [notFound, setNotFound] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -30,10 +33,17 @@ function VenueDetails({ id }: { id: string }) {
       .catch((err: Error) => {
         if (err.name === "AbortError") return
         if (import.meta.env.DEV) console.error(err)
-        setError(err.message)
+
+        if (
+          err instanceof ApiError &&
+          (err.status === 400 || err.status === 404)
+        ) {
+          setNotFound(true)
+        } else {
+          setError(err.message)
+        }
         setStatus("error")
       })
-
     return () => controller.abort()
   }, [id])
 
@@ -48,10 +58,11 @@ function VenueDetails({ id }: { id: string }) {
     )
   }
 
+  if (notFound) {
+    return <NotFoundView />
+  }
+
   if (status === "error" || !venue) {
-    {
-      /*replace with component for breadcrumb?*/
-    }
     return (
       <section
         role="alert"
@@ -61,6 +72,7 @@ function VenueDetails({ id }: { id: string }) {
           We couldn't load this venue
         </h1>
         <p className="text-text-muted">{error}</p>
+        {/*replace with component for breadcrumb?*/}
         <Link
           to="/"
           className="rounded-full bg-primary px-6 py-3 text-on-primary hover:bg-primary-hover"
@@ -135,7 +147,7 @@ function VenueDetails({ id }: { id: string }) {
                   aria-pressed={index === activeImage}
                   className={`block h-20 w-28 overflow-hidden rounded-image focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     index === activeImage
-                      ? "ring-1 ring-text-text ring-offset-2"
+                      ? "ring-1 ring-text- ring-offset-2"
                       : "opacity-70 transition hover:opacity-100"
                   }`}
                 >
