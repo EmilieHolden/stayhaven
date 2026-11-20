@@ -1,3 +1,5 @@
+import { getStoredUser } from "./storage"
+
 const API_BASE = "https://v2.api.noroff.dev"
 
 export type PaginationMeta = {
@@ -31,6 +33,13 @@ export async function apiFetch<T>(
 ): Promise<ApiResponse<T>> {
   const headers = new Headers(options.headers)
   if (options.body) headers.set("Content-Type", "application/json")
+
+  const user = getStoredUser()
+  if (user?.accessToken)
+    headers.set("Authorization", `Bearer ${user.accessToken}`)
+
+  const apiKey = import.meta.env.VITE_API_KEY
+  if (apiKey) headers.set("X-Noroff-API-Key", apiKey)
 
   let response: Response
 
