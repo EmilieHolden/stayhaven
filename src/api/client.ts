@@ -29,10 +29,13 @@ export async function apiFetch<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
+  const headers = new Headers(options.headers)
+  if (options.body) headers.set("Content-Type", "application/json")
+
   let response: Response
 
   try {
-    response = await fetch(`${API_BASE}${path}`, options)
+    response = await fetch(`${API_BASE}${path}`, { ...options, headers })
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") throw err
     throw new Error("Check your internet connection and try again.", {
