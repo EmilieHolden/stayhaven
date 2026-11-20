@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router"
-import { Star } from "lucide-react"
 import type { Venue } from "../types/venue"
+import Rating from "./Rating"
 
 const priceFormatter = new Intl.NumberFormat("nb-NO", {
   style: "currency",
@@ -48,11 +48,11 @@ export default function VenueCard({ venue }: { venue: Venue }) {
           </div>
         )}
 
-        <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-mustard-100 px-3 py-1 text-sm font-semibold text-text">
-          <Star size={14} aria-hidden="true" className="text-card-badge-icon" />
-          {venue.rating > 0 ? venue.rating.toFixed(1) : "New"}
-          {venue.rating > 0 && <span className="sr-only">out of 5</span>}
-        </span>
+        <Rating
+          rating={venue.rating}
+          variant="badge"
+          className="absolute left-3 top-3"
+        ></Rating>
       </div>
 
       <div className="flex flex-col gap-1">
