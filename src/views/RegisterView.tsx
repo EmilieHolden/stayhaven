@@ -1,7 +1,7 @@
 import { useState, type SubmitEvent } from "react"
 import { Link, useNavigate } from "react-router"
 import { register } from "../api/auth"
-import FormField from "../components/Formfield"
+import FormField from "../components/FormField"
 import AuthTabs from "../components/AuthTabs"
 
 type Errors = Partial<Record<"name" | "email" | "password", string>>
