@@ -113,6 +113,7 @@
   --color-surface: #fff;
   --color-border: var(--color-sand-200);
   --color-input: #fff;
+  --color-input-border: var(--color-sand-300);
 
   --color-text: var(--color-sand-950);
   --color-text-muted: var(--color-sand-700);
