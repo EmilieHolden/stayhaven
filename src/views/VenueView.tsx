@@ -165,10 +165,10 @@ function VenueDetails({ id }: { id: string }) {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-x-12">
         <div className="flex flex-col gap-2 lg:col-start-1">
-          <p className="text-sm uppercase tracking-wide text-text-muted">
+          <p className="text-sm uppercase tracking-wide text-text-muted break-words">
             {location || "Location not set"}
           </p>
-          <h1 className="font-arapey text-4xl leading-tight text-text md:text-5xl">
+          <h1 className="font-arapey text-4xl leading-tight text-text md:text-5xl break-words">
             {venue.name}
           </h1>
           <p className="flex flex-wrap items-center gap-4 text-text-muted">
@@ -198,7 +198,9 @@ function VenueDetails({ id }: { id: string }) {
             <h2 id="about-heading" className="font-arapey text-2xl text-text">
               About this venue
             </h2>
-            <p className="whitespace-pre-line text-text">{venue.description}</p>
+            <p className="whitespace-pre-line text-text break-words">
+              {venue.description}
+            </p>
           </section>
 
           <section

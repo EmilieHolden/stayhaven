@@ -60,7 +60,7 @@ export default function VenueCard({ venue }: { venue: Venue }) {
           {location || "Location not set"}
         </p>
 
-        <h3 className="font-arapey text-2xl leading-tight text-text">
+        <h3 className="font-arapey text-2xl leading-tight text-text break-words">
           <Link
             to={`/venues/${venue.id}`}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
