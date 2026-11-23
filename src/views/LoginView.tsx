@@ -13,6 +13,7 @@ export default function LoginView() {
 
   const [formError, setFormError] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const from: string = location.state?.from ?? "/"
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -30,7 +31,7 @@ export default function LoginView() {
     try {
       const response = await login(email, password)
       saveUser(response.data)
-      navigate("/")
+      navigate(from, { replace: true })
     } catch (err) {
       setFormError(
         err instanceof Error
