@@ -1,4 +1,4 @@
-import { getStoredUser } from "./storage"
+import { clearStoredUser, getStoredUser } from "./storage"
 
 const API_BASE = "https://v2.api.noroff.dev"
 
@@ -54,6 +54,11 @@ export async function apiFetch<T>(
   const json = await response.json().catch(() => null)
 
   if (!response.ok) {
+    if (response.status === 401 && user) {
+      clearStoredUser()
+      window.dispatchEvent(new Event("auth:logout"))
+    }
+
     throw new ApiError(
       json?.errors?.[0]?.message ?? `Request failed (${response.status})`,
       response.status
