@@ -1,10 +1,17 @@
-import { useState, type ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { AuthContext } from "./useAuth"
 import { clearStoredUser, getStoredUser, storeUser } from "../api/storage"
 import type { AuthUser } from "../api/auth"
+import toast from "react-hot-toast"
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(getStoredUser)
+
+  useEffect(() => {
+    const handleLogout = () => setUser(null)
+    window.addEventListener("auth:logout", handleLogout)
+    return () => window.removeEventListener("auth:logout", handleLogout)
+  }, [])
 
   function saveUser(newUser: AuthUser) {
     storeUser(newUser)
@@ -14,6 +21,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   function logout() {
     clearStoredUser()
     setUser(null)
+    toast.success("You are logged out")
   }
 
   return (

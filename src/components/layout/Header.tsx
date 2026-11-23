@@ -1,12 +1,21 @@
-// src/components/Header.tsx
 import { Link, NavLink } from "react-router"
-import { Search, Info, LogIn, UserPlus, type LucideIcon } from "lucide-react"
+import {
+  Info,
+  LogIn,
+  Search,
+  User,
+  UserPlus,
+  type LucideIcon,
+} from "lucide-react"
+import { useAuth } from "../../context/useAuth"
+
+type NavItem = { to: string; label: string; icon: LucideIcon }
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `rounded text-lg hover:text-text ${focusRing} ${
+  `text-lg hover:text-text ${focusRing} ${
     isActive
       ? "text-text font-medium underline underline-offset-4"
       : "text-text-muted"
@@ -14,57 +23,59 @@ const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
 
 const tabClass = ({ isActive }: { isActive: boolean }) =>
   `flex flex-1 flex-col items-center gap-1 py-2 text-xs ${
-    isActive ? "text-text-heading font-semibold" : "text-text-muted"
+    isActive ? "text-text font-semibold" : "text-text-muted"
   }`
 
-const tabs: { to: string; label: string; icon: LucideIcon }[] = [
-  {
-    to: "/",
-    label: "Explore",
-    icon: Search,
-  },
-  {
-    to: "/about",
-    label: "About",
-    icon: Info,
-  },
-  {
-    to: "/login",
-    label: "Log in",
-    icon: LogIn,
-  },
-  {
-    to: "/register",
-    label: "Register",
-    icon: UserPlus,
-  },
+const guestItems: NavItem[] = [
+  { to: "/", label: "Discover", icon: Search },
+  { to: "/about", label: "About", icon: Info },
+  { to: "/login", label: "Login", icon: LogIn },
+  { to: "/register", label: "Register", icon: UserPlus },
+]
+
+const userItems: NavItem[] = [
+  { to: "/", label: "Discover", icon: Search },
+  { to: "/profile", label: "Profile", icon: User },
+  { to: "/about", label: "About", icon: Info },
 ]
 
 export default function Header() {
+  const { user, logout } = useAuth()
+
+  const items = user ? userItems : guestItems
+
   return (
     <>
       <header className="bg-background">
-        <div className="mx-auto flex max-w-7xl items-center justify-center px-4 py-3 md:justify-between md:px-14 md:py-5">
-          <Link to="/" className={`logo md:text-5xl text-2xl  ${focusRing}`}>
-            Stayhaven
+        <div className="mx-auto flex max-w-7xl items-center justify-center px-gutter py-3 md:justify-between md:px-gutter-lg md:py-5">
+          <Link
+            to="/"
+            aria-label="Holidaze – go to homepage"
+            className={`font-arapey text-xl uppercase tracking-[0.15em] text-text md:text-3xl ${focusRing}`}
+          >
+            Holidaze
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-            <NavLink to="/" end className={desktopLinkClass}>
-              Venues
-            </NavLink>
-            <NavLink to="/about" className={desktopLinkClass}>
-              About
-            </NavLink>
-            <NavLink to="/login" className={desktopLinkClass}>
-              Log in
-            </NavLink>
-            <Link
-              to="/register"
-              className={`rounded-full bg-primary px-5 py-2 text-lg text-on-primary hover:bg-primary-hover ${focusRing}`}
-            >
-              Register
-            </Link>
+            {items.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={desktopLinkClass}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            {user && (
+              <button
+                type="button"
+                onClick={logout}
+                className={desktopLinkClass({ isActive: false })}
+              >
+                Log out
+              </button>
+            )}
           </nav>
         </div>
       </header>
@@ -74,10 +85,10 @@ export default function Header() {
         className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         <ul className="flex">
-          {tabs.map(({ to, label, icon: Icon }) => (
+          {items.map(({ to, label, icon: Icon }) => (
             <li key={to} className="flex flex-1">
               <NavLink to={to} end={to === "/"} className={tabClass}>
-                <Icon aria-hidden="true" />
+                <Icon size={24} strokeWidth={1.75} aria-hidden="true" />
                 {label}
               </NavLink>
             </li>
