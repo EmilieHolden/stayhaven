@@ -1,12 +1,20 @@
-import { useEffect, useState } from "react"
-import { Link, useParams } from "react-router"
+import { useEffect, useState, type SubmitEvent } from "react"
+import { Link, useParams, useLocation } from "react-router"
 import { ArrowLeft, Car, Coffee, PawPrint, Users, Wifi } from "lucide-react"
 import { getVenue } from "../api/venues"
 import { formatPrice } from "../utils/format"
-import type { Venue } from "../types/venue"
+import type { Venue, Booking } from "../types/venue"
 import Rating from "../components/Rating"
 import { ApiError } from "../api/client"
 import NotFoundView from "./NotFoundView"
+import { createBooking } from "../api/bookings"
+import Calendar from "../components/Calendar"
+import type { DateRange } from "react-day-picker"
+import { useAuth } from "../context/useAuth"
+import toast from "react-hot-toast"
+import FormField from "../components/FormField"
+import Button, { ButtonLink } from "../components/Button"
+import { differenceInCalendarDays, format } from "date-fns"
 
 type Status = "loading" | "success" | "error"
 
@@ -68,7 +76,7 @@ function VenueDetails({ id }: { id: string }) {
         role="alert"
         className="mx-auto flex max-w-content flex-col items-start gap-4 px-gutter py-16 md:px-gutter-lg"
       >
-        <h1 className="font-arapey text-4xl text-text-heading">
+        <h1 className="font-arapey text-4xl text-text">
           We couldn't load this venue
         </h1>
         <p className="text-text-muted">{error}</p>
@@ -115,7 +123,7 @@ function VenueDetails({ id }: { id: string }) {
     <article className="mx-auto flex max-w-7xl flex-col gap-8 px-gutter py-8 md:px-gutter-lg">
       <Link
         to="/"
-        className="flex w-fit items-center gap-2 rounded text-text-muted hover:text-text-heading"
+        className="flex w-fit items-center gap-2 rounded text-text-muted hover:text-text"
       >
         <ArrowLeft size={18} aria-hidden="true" />
         Back to stays
@@ -147,7 +155,7 @@ function VenueDetails({ id }: { id: string }) {
                   aria-pressed={index === activeImage}
                   className={`block h-20 w-28 overflow-hidden rounded-image focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     index === activeImage
-                      ? "ring-1 ring-text- ring-offset-2"
+                      ? "ring-1 ring-offset-2"
                       : "opacity-70 transition hover:opacity-100"
                   }`}
                 >
@@ -187,7 +195,19 @@ function VenueDetails({ id }: { id: string }) {
             </span>{" "}
             / night
           </p>
-          {/*Calendar and booking form */}
+          <BookingForm
+            venue={venue}
+            onBooked={(booking) =>
+              setVenue((current) =>
+                current
+                  ? {
+                      ...current,
+                      bookings: [...(current.bookings ?? []), booking],
+                    }
+                  : current
+              )
+            }
+          />
         </aside>
 
         <div className="flex flex-col gap-8 lg:col-start-1">
@@ -257,5 +277,132 @@ function VenueDetails({ id }: { id: string }) {
         </div>
       </div>
     </article>
+  )
+}
+
+type BookingFormProps = {
+  venue: Venue
+  onBooked: (booking: Booking) => void
+}
+
+function BookingForm({ venue, onBooked }: BookingFormProps) {
+  const { user } = useAuth()
+  const location = useLocation()
+  const [range, setRange] = useState<DateRange | undefined>()
+  const [guestsError, setGuestsError] = useState("")
+  const [formError, setFormError] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const nights =
+    range?.from && range?.to
+      ? differenceInCalendarDays(range.to, range.from)
+      : 0
+  const total = nights * venue.price
+
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const guests = Number(new FormData(form).get("guests"))
+
+    setFormError("")
+    setGuestsError("")
+
+    if (!range?.from || !range?.to || nights < 1) {
+      setFormError("Choose a check-in and a check-out date.")
+      return
+    }
+    if (!Number.isInteger(guests) || guests < 1 || guests > venue.maxGuests) {
+      setGuestsError(`Choose between 1 and ${venue.maxGuests} guests.`)
+      ;(form.elements.namedItem("guests") as HTMLInputElement | null)?.focus()
+      return
+    }
+
+    setIsSubmitting(true)
+    try {
+      const response = await createBooking({
+        dateFrom: format(range.from, "yyyy-MM-dd"),
+        dateTo: format(range.to, "yyyy-MM-dd"),
+        guests,
+        venueId: venue.id,
+      })
+      onBooked(response.data)
+      setRange(undefined)
+      toast.success("Your stay is booked!")
+    } catch (err) {
+      setFormError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <div>
+        <h2 className="mb-3 font-medium text-text">Choose your dates</h2>
+        <Calendar
+          bookings={venue.bookings ?? []}
+          value={range}
+          onChange={setRange}
+        />
+      </div>
+
+      {!user ? (
+        <ButtonLink to="/login" state={{ from: location.pathname }} fullWidth>
+          Log in to book
+        </ButtonLink>
+      ) : user.venueManager ? (
+        <p className="rounded-image border border-note-border bg-note-bg px-4 py-3 text-sm text-note-text">
+          Booking is only available for travellers. Log in with a traveller
+          account to book this stay.
+        </p>
+      ) : (
+        <>
+          <FormField
+            label="Guests"
+            name="guests"
+            type="number"
+            min={1}
+            max={venue.maxGuests}
+            defaultValue={1}
+            required
+            hint={`Up to ${venue.maxGuests} guests`}
+            error={guestsError}
+          />
+
+          {nights > 0 && (
+            <dl className="flex flex-col gap-1 border-t border-border pt-4 text-sm">
+              <div className="flex justify-between">
+                <dt className="text-text-muted">
+                  {formatPrice(venue.price)} × {nights}{" "}
+                  {nights === 1 ? "night" : "nights"}
+                </dt>
+                <dd>{formatPrice(total)}</dd>
+              </div>
+              <div className="flex justify-between font-semibold">
+                <dt>Total</dt>
+                <dd>{formatPrice(total)}</dd>
+              </div>
+            </dl>
+          )}
+
+          {formError && (
+            <p
+              role="alert"
+              className="rounded-image border border-error-border bg-error-bg px-4 py-3 text-sm text-error-text"
+            >
+              {formError}
+            </p>
+          )}
+
+          <Button type="submit" fullWidth isLoading={isSubmitting}>
+            {isSubmitting ? "Booking…" : "Book now"}
+          </Button>
+        </>
+      )}
+    </form>
   )
 }
