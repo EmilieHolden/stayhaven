@@ -24,7 +24,7 @@ export type Venue = {
     country: string | null
   }
   owner?: Profile
-  bookings?: []
+  bookings?: Booking[]
 }
 
 export type Profile = {
