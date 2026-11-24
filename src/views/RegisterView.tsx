@@ -119,7 +119,7 @@ export default function RegisterView() {
               defaultChecked
               className="h-5 w-5 accent-primary"
             />
-            Book stays
+            Book stays as a traveller
           </label>
           <label className="flex items-center gap-3 text-text">
             <input
