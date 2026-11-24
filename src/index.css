@@ -158,6 +158,11 @@
     font-family: var(--font-work);
   }
 
+  button:not(:disabled):not([aria-disabled="true"]),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   .logo {
     font-family: var(--font-aboreto);
     color: var(--color-text-logo);
