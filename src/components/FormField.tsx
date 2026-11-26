@@ -44,7 +44,7 @@ export default function FormField({
         id={inputId}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`rounded-full border bg-input px-5 py-3 text-text placeholder:text-text-placeholder focus:outline-none focus:ring-2 ${
+        className={`rounded-full border bg-input px-5 py-3 placeholder:text-text-placeholder focus:outline-none focus:ring-2 ${
           error
             ? "border-error-text focus:ring-error-text"
             : "border-input-border focus:ring-primary"

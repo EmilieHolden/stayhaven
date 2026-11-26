@@ -51,7 +51,7 @@ export default function Header() {
           <Link
             to="/"
             aria-label="Holidaze – go to homepage"
-            className={`rounded font-arapey text-xl uppercase tracking-[0.15em] text-text md:text-3xl ${focusRing}`}
+            className={`rounded font-arapey text-xl uppercase tracking-[0.15em] md:text-3xl ${focusRing}`}
           >
             Holidaze
           </Link>

@@ -176,7 +176,7 @@ function VenueDetails({ id }: { id: string }) {
           <p className="text-sm uppercase tracking-wide text-text-muted break-words">
             {location || "Location not set"}
           </p>
-          <h1 className="font-arapey text-4xl leading-tight text-text md:text-5xl break-words">
+          <h1 className="font-arapey text-4xl leading-tight md:text-5xl break-words">
             {venue.name}
           </h1>
           <p className="flex flex-wrap items-center gap-4 text-text-muted">
@@ -215,10 +215,10 @@ function VenueDetails({ id }: { id: string }) {
             aria-labelledby="about-heading"
             className="flex flex-col gap-2"
           >
-            <h2 id="about-heading" className="font-arapey text-2xl text-text">
+            <h2 id="about-heading" className="font-arapey text-2xl">
               About this venue
             </h2>
-            <p className="whitespace-pre-line text-text break-words">
+            <p className="whitespace-pre-line break-words">
               {venue.description}
             </p>
           </section>

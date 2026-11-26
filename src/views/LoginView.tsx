@@ -45,7 +45,7 @@ export default function LoginView() {
   return (
     <section className="mx-auto flex w-full max-w-md flex-col gap-6 px-gutter py-12">
       <AuthTabs />
-      <h1 className="font-arapey text-4xl text-text md:text-5xl">Log in</h1>
+      <h1 className="font-arapey text-4xl md:text-5xl">Log in</h1>
 
       {registeredEmail && !formError && (
         <p

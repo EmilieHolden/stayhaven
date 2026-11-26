@@ -27,11 +27,11 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
-      className="m-0 h-full max-h-none w-full max-w-none bg-surface p-0 text-text backdrop:bg-sand-950/60 md:m-auto md:h-fit md:max-h-[90vh] md:max-w-lg md:rounded-card"
+      className="h-full max-h-none w-full max-w-none bg-surface backdrop:bg-sand-950/60 md:m-auto md:h-fit md:max-h-[90vh] md:max-w-lg md:rounded-card"
     >
       <div className="flex flex-col gap-6 p-6">
         <div className="flex items-start justify-between gap-4">
-          <h2 id={titleId} className="font-arapey text-3xl text-text">
+          <h2 id={titleId} className="font-arapey text-3xl">
             {title}
           </h2>
           <button
