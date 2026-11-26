@@ -145,7 +145,7 @@ function VenueDetails({ id }: { id: string }) {
         </div>
 
         {images.length > 1 && (
-          <ul className="flex gap-3 pb-1">
+          <ul className="flex gap-3 pb-1 overflow-x-auto">
             {images.map((image, index) => (
               <li key={image.url + index} className="shrink-0">
                 <button
