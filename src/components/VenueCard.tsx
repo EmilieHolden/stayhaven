@@ -50,7 +50,6 @@ export default function VenueCard({ venue }: { venue: Venue }) {
 
         <Rating
           rating={venue.rating}
-          variant="badge"
           className="absolute left-3 top-3"
         ></Rating>
       </div>

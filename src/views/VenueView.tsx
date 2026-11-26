@@ -180,7 +180,7 @@ function VenueDetails({ id }: { id: string }) {
             {venue.name}
           </h1>
           <p className="flex flex-wrap items-center gap-4 text-text-muted">
-            <Rating rating={venue.rating} variant="badge"></Rating>
+            <Rating rating={venue.rating}></Rating>
             <span className="flex items-center gap-1.5">
               <Users size={16} aria-hidden="true" />
               Up to {venue.maxGuests} guests
