@@ -1,6 +1,7 @@
 import { type SubmitEvent } from "react"
 import { useSearchParams } from "react-router"
 import { Search } from "lucide-react"
+import Button from "./Button"
 
 export default function Hero() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -69,12 +70,13 @@ export default function Hero() {
                 />
               </div>
 
-              <button
+              <Button
                 type="submit"
-                className="rounded-full bg-accent px-8 py-3 text-on-accent hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-inverse"
+                variant="accent"
+                className="focus-visible:outline-text-inverse"
               >
                 Search
-              </button>
+              </Button>
             </div>
           </form>
         </div>

@@ -3,6 +3,7 @@ import VenueCard from "./VenueCard"
 import { getVenues, searchVenues } from "../api/venues"
 import type { PaginationMeta } from "../api/client"
 import type { Venue } from "../types/venue"
+import Button from "./Button"
 
 type Status = "loading" | "success" | "error"
 
@@ -85,14 +86,13 @@ export default function VenueGrid({ query }: { query: string }) {
 
       {meta && !meta.isLastPage && venues.length > 0 && (
         <div className="mt-12 flex justify-center">
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={loadMore}
             disabled={status === "loading"}
-            className="rounded-full border border-primary px-8 py-3 text-primary hover:bg-primary hover:text-on-primary disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {status === "loading" ? "Loading…" : "Load more stays"}
-          </button>
+          </Button>
         </div>
       )}
     </section>

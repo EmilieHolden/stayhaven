@@ -4,6 +4,7 @@ import AuthTabs from "../components/AuthTabs"
 import FormField from "../components/FormField"
 import { login } from "../api/auth"
 import { useAuth } from "../context/useAuth"
+import Button from "../components/Button"
 
 export default function LoginView() {
   const navigate = useNavigate()
@@ -81,13 +82,9 @@ export default function LoginView() {
           autoComplete="current-password"
           required
         />
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="mt-2 rounded-full bg-primary py-3.5 font-medium text-on-primary hover:bg-primary-hover disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
+        <Button type="submit" disabled={isSubmitting} className="mt-2">
           {isSubmitting ? "Logging in…" : "Log in"}
-        </button>
+        </Button>
       </form>
 
       <p className="text-center text-sm text-text-muted">

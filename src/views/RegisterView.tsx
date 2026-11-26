@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router"
 import { register } from "../api/auth"
 import FormField from "../components/FormField"
 import AuthTabs from "../components/AuthTabs"
+import Button from "../components/Button"
 
 type Errors = Partial<Record<"name" | "email" | "password", string>>
 
@@ -130,13 +131,9 @@ export default function RegisterView() {
           </label>
         </fieldset>
 
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="mt-2 rounded-full bg-primary py-3.5 font-medium text-on-primary hover:bg-primary-hover disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
+        <Button type="submit" disabled={isSubmitting} className="mt-2">
           {isSubmitting ? "Creating account…" : "Create account"}
-        </button>
+        </Button>
       </form>
 
       <p className="text-center text-sm text-text-muted">
