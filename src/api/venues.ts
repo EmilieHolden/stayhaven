@@ -1,5 +1,5 @@
 import { apiFetch } from "./client"
-import type { Venue } from "../types/venue"
+import type { Venue, Media } from "../types/venue"
 
 type ListOptions = {
   page?: number
@@ -32,4 +32,22 @@ export function searchVenues(
 export function getVenue(id: string, signal?: AbortSignal) {
   const params = new URLSearchParams({ _owner: "true", _bookings: "true" })
   return apiFetch<Venue>(`/holidaze/venues/${id}?${params}`, { signal })
+}
+
+export type VenueInput = {
+  name: string
+  description: string
+  media: Media[]
+  price: number
+  maxGuests: number
+  rating: number
+  meta: Venue["meta"]
+  location: { address: string; city: string; zip: string; country: string }
+}
+
+export function createVenue(venue: VenueInput) {
+  return apiFetch<Venue>("/holidaze/venues", {
+    method: "POST",
+    body: JSON.stringify(venue),
+  })
 }

@@ -24,3 +24,18 @@ export function getProfileBookings(name: string, signal?: AbortSignal) {
     { signal }
   )
 }
+
+export type BookingWithCustomer = Booking & {
+  customer?: { name: string; email: string; avatar: Media | null }
+}
+
+export type VenueWithBookings = Omit<Venue, "bookings"> & {
+  bookings?: BookingWithCustomer[]
+}
+
+export function getProfileVenues(name: string, signal?: AbortSignal) {
+  return apiFetch<VenueWithBookings[]>(
+    `/holidaze/profiles/${encodeURIComponent(name)}/venues?_bookings=true`,
+    { signal }
+  )
+}
