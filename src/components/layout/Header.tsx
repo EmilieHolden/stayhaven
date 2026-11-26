@@ -12,7 +12,7 @@ import { useAuth } from "../../context/useAuth"
 type NavItem = { to: string; label: string; icon: LucideIcon }
 
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+  "rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
   `text-lg hover:text-text ${focusRing} ${
@@ -22,7 +22,7 @@ const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
   }`
 
 const tabClass = ({ isActive }: { isActive: boolean }) =>
-  `flex flex-1 flex-col items-center gap-1 py-2 text-xs ${
+  `flex flex-1 flex-col items-center gap-1 py-2 text-xs ${focusRing} ${
     isActive ? "text-text font-semibold" : "text-text-muted"
   }`
 
@@ -51,7 +51,7 @@ export default function Header() {
           <Link
             to="/"
             aria-label="Holidaze – go to homepage"
-            className={`font-arapey text-xl uppercase tracking-[0.15em] text-text md:text-3xl ${focusRing}`}
+            className={`rounded font-arapey text-xl uppercase tracking-[0.15em] text-text md:text-3xl ${focusRing}`}
           >
             Holidaze
           </Link>

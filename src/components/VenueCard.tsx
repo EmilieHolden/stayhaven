@@ -32,7 +32,7 @@ export default function VenueCard({ venue }: { venue: Venue }) {
   ].join(" · ")
 
   return (
-    <article className="relative flex flex-col gap-3">
+    <article className="relative flex flex-col gap-3 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary rounded">
       <div className="relative aspect-[4/3] overflow-hidden rounded-image bg-sand-200">
         {showImage ? (
           <img
@@ -60,10 +60,10 @@ export default function VenueCard({ venue }: { venue: Venue }) {
           {location || "Location not set"}
         </p>
 
-        <h3 className="font-arapey text-2xl leading-tight text-text break-words">
+        <h3 className="font-arapey text-2xl leading-tight break-words">
           <Link
             to={`/venues/${venue.id}`}
-            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+            className="after:absolute after:inset-0 focus-visible:outline-none"
           >
             {venue.name}
           </Link>
