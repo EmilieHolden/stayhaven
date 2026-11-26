@@ -1,14 +1,19 @@
 import { useEffect, useId, useRef, type ReactNode } from "react"
 import { X } from "lucide-react"
 
-type ModalProps = {
+type DialogProps = {
   open: boolean
   onClose: () => void
   title: string
   children: ReactNode
 }
 
-export default function Modal({ open, onClose, title, children }: ModalProps) {
+export default function Dialog({
+  open,
+  onClose,
+  title,
+  children,
+}: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
