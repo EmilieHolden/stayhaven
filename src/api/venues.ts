@@ -51,3 +51,14 @@ export function createVenue(venue: VenueInput) {
     body: JSON.stringify(venue),
   })
 }
+
+export function updateVenue(id: string, venue: VenueInput) {
+  return apiFetch<Venue>(`/holidaze/venues/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(venue),
+  })
+}
+
+export function deleteVenue(id: string) {
+  return apiFetch<null>(`/holidaze/venues/${id}`, { method: "DELETE" })
+}

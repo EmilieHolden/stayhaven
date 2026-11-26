@@ -1,6 +1,6 @@
 import { useState, useEffect, type SubmitEvent } from "react"
 import toast from "react-hot-toast"
-import { Pencil, Plus } from "lucide-react"
+import { Pencil, Plus, Trash } from "lucide-react"
 import { useAuth } from "../context/useAuth"
 import {
   getProfileBookings,
@@ -15,7 +15,12 @@ import Dialog from "../components/Dialog"
 import { Link } from "react-router"
 import { differenceInCalendarDays, format } from "date-fns"
 import { formatPrice } from "../utils/format"
-import { type VenueInput, createVenue } from "../api/venues"
+import {
+  type VenueInput,
+  createVenue,
+  updateVenue,
+  deleteVenue,
+} from "../api/venues"
 import VenueForm from "../components/VenueForm"
 
 export default function ProfileView() {
@@ -280,6 +285,13 @@ function ManagerVenues({ name }: { name: string }) {
   const [status, setStatus] = useState<Status>("loading")
   const [error, setError] = useState("")
   const [isCreateOpen, setIsCreateOpen] = useState(false)
+  const [editingVenue, setEditingVenue] = useState<VenueWithBookings | null>(
+    null
+  )
+  const [deletingVenue, setDeletingVenue] = useState<VenueWithBookings | null>(
+    null
+  )
+  const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -304,6 +316,39 @@ function ManagerVenues({ name }: { name: string }) {
     setVenues((current) => [{ ...response.data, bookings: [] }, ...current])
     setIsCreateOpen(false)
     toast.success("Your venue was created.")
+  }
+
+  async function handleUpdate(input: VenueInput) {
+    if (!editingVenue) return
+    const response = await updateVenue(editingVenue.id, input)
+    setVenues((current) =>
+      current.map((venue) =>
+        venue.id === editingVenue.id
+          ? { ...response.data, bookings: venue.bookings }
+          : venue
+      )
+    )
+    setEditingVenue(null)
+    toast.success("Your venue was updated.")
+  }
+
+  async function handleDelete() {
+    if (!deletingVenue) return
+    setIsDeleting(true)
+    try {
+      await deleteVenue(deletingVenue.id)
+      setVenues((current) =>
+        current.filter((venue) => venue.id !== deletingVenue.id)
+      )
+      setDeletingVenue(null)
+      toast.success("Your venue was deleted.")
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Could not delete the venue."
+      )
+    } finally {
+      setIsDeleting(false)
+    }
   }
 
   const today = format(new Date(), "yyyy-MM-dd")
@@ -354,7 +399,7 @@ function ManagerVenues({ name }: { name: string }) {
             return (
               <li
                 key={venue.id}
-                className="flex min-w-0 flex-col gap-4 rounded-card border border-border p-4 md:flex-row has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary"
+                className="flex min-w-0 flex-col gap-4 rounded-card border border-border p-4 md:flex-row"
               >
                 <div className="flex min-w-0 gap-4 md:w-80 md:shrink-0">
                   <div className="h-24 w-24 shrink-0 overflow-hidden rounded-image bg-forest-100">
@@ -372,7 +417,7 @@ function ManagerVenues({ name }: { name: string }) {
                     <h3 className="font-arapey text-xl leading-tight break-words">
                       <Link
                         to={`/venues/${venue.id}`}
-                        className="after:absolute after:inset-0 focus-visible:outline-none"
+                        className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
                       >
                         {venue.name}
                       </Link>
@@ -383,6 +428,25 @@ function ManagerVenues({ name }: { name: string }) {
                     <p className="text-sm">
                       {formatPrice(venue.price)} / night
                     </p>
+                    <div className="mt-2 flex gap-2">
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => setEditingVenue(venue)}
+                        aria-label={`Edit ${venue.name}`}
+                      >
+                        <Pencil size={14} aria-hidden="true" /> Edit
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setDeletingVenue(venue)}
+                        aria-label={`Delete ${venue.name}`}
+                        className="hover:text-error-text"
+                      >
+                        <Trash size={14} aria-hidden="true" /> Delete
+                      </Button>
+                    </div>
                   </div>
                 </div>
 
@@ -446,6 +510,51 @@ function ManagerVenues({ name }: { name: string }) {
             onSubmit={handleCreate}
             onCancel={() => setIsCreateOpen(false)}
           />
+        )}
+      </Dialog>
+      <Dialog
+        open={!!editingVenue}
+        onClose={() => setEditingVenue(null)}
+        title="Edit venue"
+      >
+        {editingVenue && (
+          <VenueForm
+            key={editingVenue.id}
+            initialVenue={editingVenue}
+            submitLabel="Save changes"
+            onSubmit={handleUpdate}
+            onCancel={() => setEditingVenue(null)}
+          />
+        )}
+      </Dialog>
+
+      <Dialog
+        open={!!deletingVenue}
+        onClose={() => setDeletingVenue(null)}
+        title="Delete venue"
+      >
+        {deletingVenue && (
+          <div className="flex flex-col gap-6">
+            <p>
+              Are you sure you want to delete {deletingVenue.name}? This can't
+              be undone.
+            </p>
+            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <Button
+                variant="secondary"
+                onClick={() => setDeletingVenue(null)}
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="danger"
+                onClick={handleDelete}
+                isLoading={isDeleting}
+              >
+                Delete venue
+              </Button>
+            </div>
+          </div>
         )}
       </Dialog>
     </section>
