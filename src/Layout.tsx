@@ -1,6 +1,7 @@
 import { Outlet } from "react-router"
 import Header from "./components/layout/Header"
 import { Toaster } from "react-hot-toast"
+import Footer from "./components/layout/Footer"
 
 export default function Layout() {
   return (
@@ -19,9 +20,10 @@ export default function Layout() {
           },
         }}
       />
-      <main className="pb-15 md:pb-0">
+      <main>
         <Outlet />
       </main>
+      <Footer />
     </>
   )
 }

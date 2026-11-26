@@ -48,7 +48,7 @@ export default function VenueGrid({ query }: { query: string }) {
       aria-labelledby="venues-heading"
       className="px-gutter py-12 md:px-gutter-lg"
     >
-      <div className="mb-8 flex flex-col gap-1">
+      <div className=" flex flex-col gap-1">
         <h2 id="venues-heading" className="font-arapey text-4xl text-text">
           {query ? `Results for “${query}”` : "Our stays"}
         </h2>
