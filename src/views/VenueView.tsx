@@ -1,6 +1,6 @@
 import { useEffect, useState, type SubmitEvent } from "react"
-import { Link, useParams, useLocation } from "react-router"
-import { ArrowLeft, Car, Coffee, PawPrint, Users, Wifi } from "lucide-react"
+import { useParams, useLocation } from "react-router"
+import { Car, Coffee, PawPrint, Users, Wifi } from "lucide-react"
 import { getVenue } from "../api/venues"
 import { formatPrice } from "../utils/format"
 import type { Venue, Booking } from "../types/venue"
@@ -16,6 +16,7 @@ import FormField from "../components/FormField"
 import Button, { ButtonLink } from "../components/Button"
 import Dialog from "../components/Dialog"
 import { format, differenceInCalendarDays } from "date-fns"
+import Breadcrumbs from "../components/Breadcrumbs"
 
 type Status = "loading" | "success" | "error"
 
@@ -81,13 +82,9 @@ function VenueDetails({ id }: { id: string }) {
           We couldn't load this venue
         </h1>
         <p className="text-text-muted">{error}</p>
-        {/*replace with component for breadcrumb?*/}
-        <Link
-          to="/"
-          className="rounded-full bg-primary px-6 py-3 text-on-primary hover:bg-primary-hover"
-        >
-          Back to stays
-        </Link>
+        <Breadcrumbs
+          items={[{ label: "Discover", to: "/" }, { label: venue.name }]}
+        />
       </section>
     )
   }
@@ -122,13 +119,9 @@ function VenueDetails({ id }: { id: string }) {
 
   return (
     <article className="mx-auto flex max-w-7xl flex-col gap-8 px-gutter py-8 md:px-gutter-lg">
-      <Link
-        to="/"
-        className="flex w-fit items-center gap-2 rounded text-text-muted hover:text-text"
-      >
-        <ArrowLeft size={18} aria-hidden="true" />
-        Back to stays
-      </Link>
+      <Breadcrumbs
+        items={[{ label: "Discover", to: "/" }, { label: venue.name }]}
+      />
 
       <div className="flex flex-col gap-3">
         <div className="aspect-[4/3] overflow-hidden rounded-card bg-card-image-placeholder md:aspect-[16/7]">
