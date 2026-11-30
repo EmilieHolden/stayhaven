@@ -7,14 +7,15 @@ import type { Venue, Booking } from "../types/venue"
 import Rating from "../components/Rating"
 import { ApiError } from "../api/client"
 import NotFoundView from "./NotFoundView"
-import { createBooking } from "../api/bookings"
+import { createBooking, type NewBooking } from "../api/bookings"
 import Calendar from "../components/Calendar"
 import type { DateRange } from "react-day-picker"
 import { useAuth } from "../context/useAuth"
 import toast from "react-hot-toast"
 import FormField from "../components/FormField"
 import Button, { ButtonLink } from "../components/Button"
-import { differenceInCalendarDays, format } from "date-fns"
+import Dialog from "../components/Dialog"
+import { format, differenceInCalendarDays } from "date-fns"
 
 type Status = "loading" | "success" | "error"
 
@@ -292,6 +293,7 @@ function BookingForm({ venue, onBooked }: BookingFormProps) {
   const [guestsError, setGuestsError] = useState("")
   const [formError, setFormError] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [pendingBooking, setPendingBooking] = useState<NewBooking | null>(null)
 
   const nights =
     range?.from && range?.to
@@ -299,7 +301,7 @@ function BookingForm({ venue, onBooked }: BookingFormProps) {
       : 0
   const total = nights * venue.price
 
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const guests = Number(new FormData(form).get("guests"))
@@ -317,18 +319,24 @@ function BookingForm({ venue, onBooked }: BookingFormProps) {
       return
     }
 
+    setPendingBooking({
+      dateFrom: format(range.from, "yyyy-MM-dd"),
+      dateTo: format(range.to, "yyyy-MM-dd"),
+      guests,
+      venueId: venue.id,
+    })
+  }
+  async function confirmBooking() {
+    if (!pendingBooking) return
     setIsSubmitting(true)
     try {
-      const response = await createBooking({
-        dateFrom: format(range.from, "yyyy-MM-dd"),
-        dateTo: format(range.to, "yyyy-MM-dd"),
-        guests,
-        venueId: venue.id,
-      })
+      const response = await createBooking(pendingBooking)
       onBooked(response.data)
       setRange(undefined)
+      setPendingBooking(null)
       toast.success("Your stay is booked!")
     } catch (err) {
+      setPendingBooking(null)
       setFormError(
         err instanceof Error
           ? err.message
@@ -398,11 +406,63 @@ function BookingForm({ venue, onBooked }: BookingFormProps) {
             </p>
           )}
 
-          <Button type="submit" fullWidth isLoading={isSubmitting}>
-            {isSubmitting ? "Booking…" : "Book now"}
+          <Button type="submit" fullWidth>
+            Book now
           </Button>
         </>
       )}
+      <Dialog
+        open={!!pendingBooking}
+        onClose={() => setPendingBooking(null)}
+        title="Confirm your stay"
+      >
+        {pendingBooking && (
+          <div className="flex flex-col gap-6">
+            <dl className="flex flex-col gap-3 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-text-muted">Venue</dt>
+                <dd className="text-right font-medium break-words">
+                  {venue.name}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-text-muted">Check-in</dt>
+                <dd>
+                  {format(new Date(pendingBooking.dateFrom), "EEE d MMM yyyy")}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-text-muted">Check-out</dt>
+                <dd>
+                  {format(new Date(pendingBooking.dateTo), "EEE d MMM yyyy")}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-text-muted">Guests</dt>
+                <dd>{pendingBooking.guests}</dd>
+              </div>
+              <div className="flex justify-between gap-4 border-t border-border pt-3 text-base font-semibold">
+                <dt>
+                  Total ({nights} {nights === 1 ? "night" : "nights"})
+                </dt>
+                <dd>{formatPrice(total)}</dd>
+              </div>
+            </dl>
+
+            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <Button
+                variant="secondary"
+                onClick={() => setPendingBooking(null)}
+              >
+                Go back
+              </Button>
+              <Button onClick={confirmBooking} isLoading={isSubmitting}>
+                {isSubmitting ? "Booking…" : "Confirm booking"}
+              </Button>
+            </div>
+          </div>
+        )}
+      </Dialog>
     </form>
   )
 }
