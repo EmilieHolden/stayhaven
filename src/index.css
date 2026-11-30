@@ -127,7 +127,8 @@
   --color-on-primary: var(--color-mustard-100);
 
   --color-accent: var(--color-copper-500);
-  --color-accent-text: var(--color-copper-700);
+  --color-accent-hover: var(--color-copper-400);
+  --color-on-accent: var(--color-copper-300);
 
   /* ---------- Feedback: bg / border / text ---------- */
   --color-error-bg: var(--color-garnet-50);
