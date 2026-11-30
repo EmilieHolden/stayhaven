@@ -82,9 +82,7 @@ function VenueDetails({ id }: { id: string }) {
           We couldn't load this venue
         </h1>
         <p className="text-text-muted">{error}</p>
-        <Breadcrumbs
-          items={[{ label: "Discover", to: "/" }, { label: venue.name }]}
-        />
+        <ButtonLink to="/">Back to stays</ButtonLink>
       </section>
     )
   }
