@@ -12,6 +12,7 @@ import LoginView from "./views/LoginView"
 import RegisterView from "./views/RegisterView"
 import ProfileView from "./views/ProfileView"
 import NotFoundView from "./views/NotFoundView"
+import AboutView from "./views/AboutView"
 
 const router = createBrowserRouter([
   {
@@ -22,6 +23,7 @@ const router = createBrowserRouter([
       { path: "venues/:id", element: <VenueView /> },
       { path: "login", element: <LoginView /> },
       { path: "register", element: <RegisterView /> },
+      { path: "about", element: <AboutView /> },
       {
         element: <RequireAuth />,
         children: [{ path: "profile", element: <ProfileView /> }],
