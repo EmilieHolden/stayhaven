@@ -1,6 +1,6 @@
 import { ButtonLink } from "../components/Button"
 
-export default function NotFoundView() {
+const NotFoundView = () => {
   return (
     <section className="flex min-h-[70vh] flex-col items-center justify-center gap-4 px-gutter py-16 text-center">
       <p
@@ -20,3 +20,5 @@ export default function NotFoundView() {
     </section>
   )
 }
+
+export default NotFoundView

@@ -19,12 +19,12 @@ type VenueFormProps = {
 const inputClass =
   "rounded-image border border-input-border bg-input px-5 py-3 focus:outline-none focus:ring-2 focus:ring-primary"
 
-export default function VenueForm({
+const VenueForm = ({
   initialVenue,
   submitLabel,
   onSubmit,
   onCancel,
-}: VenueFormProps) {
+}: VenueFormProps) => {
   const [images, setImages] = useState<string[]>(
     initialVenue?.media.length
       ? initialVenue.media.map((item) => item.url)
@@ -34,11 +34,11 @@ export default function VenueForm({
   const [formError, setFormError] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  function updateImage(index: number, url: string) {
+  const updateImage = (index: number, url: string) => {
     setImages((current) => current.map((item, i) => (i === index ? url : item)))
   }
 
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
@@ -297,3 +297,5 @@ export default function VenueForm({
     </form>
   )
 }
+
+export default VenueForm

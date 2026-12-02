@@ -15,7 +15,7 @@ const points = [
   },
 ]
 
-export default function AboutView() {
+const AboutView = () => {
   return (
     <section className="mx-auto flex max-w-5xl flex-col gap-12 px-gutter py-16 md:px-gutter-lg">
       <div className="flex max-w-2xl flex-col gap-4">
@@ -68,3 +68,5 @@ export default function AboutView() {
     </section>
   )
 }
+
+export default AboutView

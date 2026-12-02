@@ -5,7 +5,7 @@ type RatingProps = {
   className?: string
 }
 
-export default function Rating({ rating, className = "" }: RatingProps) {
+const Rating = ({ rating, className = "" }: RatingProps) => {
   const baseClasses = `flex w-fit items-center gap-1.5 rounded-full bg-mustard-100 px-3 py-1 text-sm font-semibold text-text ${className}`
 
   if (rating <= 0)
@@ -31,3 +31,5 @@ export default function Rating({ rating, className = "" }: RatingProps) {
     </span>
   )
 }
+
+export default Rating

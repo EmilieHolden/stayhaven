@@ -6,14 +6,14 @@ type FormFieldProps = ComponentProps<"input"> & {
   hint?: string
 }
 
-export default function FormField({
+const FormField = ({
   label,
   error,
   hint,
   id,
   className = "",
   ...inputProps
-}: FormFieldProps) {
+}: FormFieldProps) => {
   const generatedId = useId()
   const inputId = id ?? generatedId
   const hintId = `${inputId}-hint`
@@ -60,3 +60,5 @@ export default function FormField({
     </div>
   )
 }
+
+export default FormField

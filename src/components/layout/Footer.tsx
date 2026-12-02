@@ -1,6 +1,6 @@
 import { Link } from "react-router"
 
-export default function Footer() {
+const Footer = () => {
   const year = new Date().getFullYear()
 
   return (
@@ -57,3 +57,5 @@ export default function Footer() {
     </footer>
   )
 }
+
+export default Footer

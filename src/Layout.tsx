@@ -3,7 +3,7 @@ import Header from "./components/layout/Header"
 import { Toaster } from "react-hot-toast"
 import Footer from "./components/layout/Footer"
 
-export default function Layout() {
+const Layout = () => {
   return (
     <>
       <Header />
@@ -27,3 +27,5 @@ export default function Layout() {
     </>
   )
 }
+
+export default Layout

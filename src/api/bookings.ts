@@ -8,7 +8,7 @@ export type NewBooking = {
   venueId: string
 }
 
-export function createBooking(booking: NewBooking) {
+export const createBooking = (booking: NewBooking) => {
   return apiFetch<Booking>("/holidaze/bookings", {
     method: "POST",
     body: JSON.stringify(booking),

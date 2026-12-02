@@ -7,7 +7,7 @@ import Button from "../components/Button"
 
 type Errors = Partial<Record<"name" | "email" | "password", string>>
 
-function validate(name: string, email: string, password: string): Errors {
+const validate = (name: string, email: string, password: string): Errors => {
   const errors: Errors = {}
   if (!/^\w+$/.test(name)) {
     errors.name =
@@ -22,13 +22,13 @@ function validate(name: string, email: string, password: string): Errors {
   return errors
 }
 
-export default function RegisterView() {
+const RegisterView = () => {
   const navigate = useNavigate()
   const [errors, setErrors] = useState<Errors>({})
   const [formError, setFormError] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
     const formData = new FormData(form)
@@ -148,3 +148,5 @@ export default function RegisterView() {
     </section>
   )
 }
+
+export default RegisterView

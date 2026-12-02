@@ -3,10 +3,10 @@ import { useSearchParams } from "react-router"
 import { Search } from "lucide-react"
 import Button from "./Button"
 
-export default function Hero() {
+const Hero = () => {
   const [searchParams, setSearchParams] = useSearchParams()
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const query = String(
       new FormData(event.currentTarget).get("q") ?? ""
@@ -84,3 +84,5 @@ export default function Hero() {
     </section>
   )
 }
+
+export default Hero

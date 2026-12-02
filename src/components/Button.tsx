@@ -25,10 +25,10 @@ const sizes: Record<Size, string> = {
   md: "px-6 py-3",
 }
 
-function getClasses(
+const getClasses = (
   { variant = "primary", size = "md", fullWidth = false }: StyleProps,
   className = ""
-) {
+) => {
   return [
     "inline-flex items-center justify-center gap-2 rounded-full font-medium transition",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
@@ -43,7 +43,7 @@ function getClasses(
 type ButtonProps = ComponentProps<"button"> &
   StyleProps & { isLoading?: boolean }
 
-export default function Button({
+const Button = ({
   variant,
   size,
   fullWidth,
@@ -53,7 +53,7 @@ export default function Button({
   children,
   type = "button",
   ...props
-}: ButtonProps) {
+}: ButtonProps) => {
   return (
     <button
       type={type}
@@ -70,15 +70,17 @@ export default function Button({
   )
 }
 
+export default Button
+
 type ButtonLinkProps = ComponentProps<typeof Link> & StyleProps
 
-export function ButtonLink({
+export const ButtonLink = ({
   variant,
   size,
   fullWidth,
   className,
   ...props
-}: ButtonLinkProps) {
+}: ButtonLinkProps) => {
   return (
     <Link
       className={getClasses({ variant, size, fullWidth }, className)}

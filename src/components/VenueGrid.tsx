@@ -7,7 +7,7 @@ import Button from "./Button"
 
 type Status = "loading" | "success" | "error"
 
-export default function VenueGrid({ query }: { query: string }) {
+const VenueGrid = ({ query }: { query: string }) => {
   const [venues, setVenues] = useState<Venue[]>([])
   const [meta, setMeta] = useState<PaginationMeta | null>(null)
   const [page, setPage] = useState(1)
@@ -39,7 +39,7 @@ export default function VenueGrid({ query }: { query: string }) {
 
   const isFirstLoad = status === "loading" && page === 1
 
-  function loadMore() {
+  const loadMore = () => {
     setStatus("loading")
     setPage((current) => current + 1)
   }
@@ -98,3 +98,5 @@ export default function VenueGrid({ query }: { query: string }) {
     </section>
   )
 }
+
+export default VenueGrid

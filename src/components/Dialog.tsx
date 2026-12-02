@@ -8,12 +8,12 @@ type DialogProps = {
   children: ReactNode
 }
 
-export default function Dialog({
+const Dialog = ({
   open,
   onClose,
   title,
   children,
-}: DialogProps) {
+}: DialogProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -53,3 +53,5 @@ export default function Dialog({
     </dialog>
   )
 }
+
+export default Dialog

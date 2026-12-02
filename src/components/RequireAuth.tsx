@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from "react-router"
 import { useAuth } from "../context/useAuth"
 
-export default function RequireAuth() {
+const RequireAuth = () => {
   const { user } = useAuth()
   const location = useLocation()
 
@@ -11,3 +11,5 @@ export default function RequireAuth() {
 
   return <Outlet />
 }
+
+export default RequireAuth

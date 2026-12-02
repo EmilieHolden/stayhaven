@@ -17,7 +17,7 @@ import Dialog from "../Dialog"
 
 type Status = "loading" | "success" | "error"
 
-export default function ManagerVenues({ name }: { name: string }) {
+const ManagerVenues = ({ name }: { name: string }) => {
   const [venues, setVenues] = useState<VenueWithBookings[]>([])
   const [status, setStatus] = useState<Status>("loading")
   const [error, setError] = useState("")
@@ -48,14 +48,14 @@ export default function ManagerVenues({ name }: { name: string }) {
     return () => controller.abort()
   }, [name])
 
-  async function handleCreate(input: VenueInput) {
+  const handleCreate = async (input: VenueInput) => {
     const response = await createVenue(input)
     setVenues((current) => [{ ...response.data, bookings: [] }, ...current])
     setIsCreateOpen(false)
     toast.success("Your venue was created.")
   }
 
-  async function handleUpdate(input: VenueInput) {
+  const handleUpdate = async (input: VenueInput) => {
     if (!editingVenue) return
     const response = await updateVenue(editingVenue.id, input)
     setVenues((current) =>
@@ -69,7 +69,7 @@ export default function ManagerVenues({ name }: { name: string }) {
     toast.success("Your venue was updated.")
   }
 
-  async function handleDelete() {
+  const handleDelete = async () => {
     if (!deletingVenue) return
     setIsDeleting(true)
     try {
@@ -297,3 +297,5 @@ export default function ManagerVenues({ name }: { name: string }) {
     </section>
   )
 }
+
+export default ManagerVenues

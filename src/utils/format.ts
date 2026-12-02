@@ -4,6 +4,6 @@ const priceFormatter = new Intl.NumberFormat("nb-NO", {
   maximumFractionDigits: 0,
 })
 
-export function formatPrice(price: number) {
+export const formatPrice = (price: number) => {
   return priceFormatter.format(price)
 }

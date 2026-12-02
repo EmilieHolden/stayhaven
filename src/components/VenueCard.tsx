@@ -9,7 +9,7 @@ const priceFormatter = new Intl.NumberFormat("nb-NO", {
   maximumFractionDigits: 0,
 })
 
-function getFacilities(meta: Venue["meta"]) {
+const getFacilities = (meta: Venue["meta"]) => {
   const facilities = []
   if (meta.wifi) facilities.push("Wifi")
   if (meta.parking) facilities.push("Parking")
@@ -18,7 +18,7 @@ function getFacilities(meta: Venue["meta"]) {
   return facilities
 }
 
-export default function VenueCard({ venue }: { venue: Venue }) {
+const VenueCard = ({ venue }: { venue: Venue }) => {
   const [imageFailed, setImageFailed] = useState(false)
 
   const image = venue.media[0]
@@ -80,3 +80,5 @@ export default function VenueCard({ venue }: { venue: Venue }) {
     </article>
   )
 }
+
+export default VenueCard

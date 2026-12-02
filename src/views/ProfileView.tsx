@@ -7,7 +7,7 @@ import AvatarForm from "../components/profile/AvatarForm"
 import UpcomingBookings from "../components/profile/UpcomingBookings"
 import ManagerVenues from "../components/profile/ManagerVenues"
 
-export default function ProfileView() {
+const ProfileView = () => {
   const { user, logout } = useAuth()
   const [isAvatarOpen, setIsAvatarOpen] = useState(false)
   const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | null>(null)
@@ -69,3 +69,5 @@ export default function ProfileView() {
     </section>
   )
 }
+
+export default ProfileView

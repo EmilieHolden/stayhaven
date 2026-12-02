@@ -5,7 +5,7 @@ const tabClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? "bg-primary text-on-primary" : "text-text-muted hover:text-text"
   }`
 
-export default function AuthTabs() {
+const AuthTabs = () => {
   return (
     <nav aria-label="Account">
       <ul className="flex gap-1 rounded-full border border-border p-1">
@@ -23,3 +23,5 @@ export default function AuthTabs() {
     </nav>
   )
 }
+
+export default AuthTabs

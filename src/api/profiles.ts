@@ -1,7 +1,7 @@
 import { apiFetch } from "./client"
 import type { Media, Booking, Venue } from "../types/venue"
 
-export function updateAvatar(name: string, avatar: Media) {
+export const updateAvatar = (name: string, avatar: Media) => {
   return apiFetch<{ avatar: Media }>(
     `/holidaze/profiles/${encodeURIComponent(name)}`,
     {
@@ -13,7 +13,7 @@ export function updateAvatar(name: string, avatar: Media) {
 
 export type BookingWithVenue = Booking & { venue?: Venue }
 
-export function getProfileBookings(name: string, signal?: AbortSignal) {
+export const getProfileBookings = (name: string, signal?: AbortSignal) => {
   const params = new URLSearchParams({
     _venue: "true",
     sort: "dateFrom",
@@ -33,7 +33,7 @@ export type VenueWithBookings = Omit<Venue, "bookings"> & {
   bookings?: BookingWithCustomer[]
 }
 
-export function getProfileVenues(name: string, signal?: AbortSignal) {
+export const getProfileVenues = (name: string, signal?: AbortSignal) => {
   return apiFetch<VenueWithBookings[]>(
     `/holidaze/profiles/${encodeURIComponent(name)}/venues?_bookings=true`,
     { signal }

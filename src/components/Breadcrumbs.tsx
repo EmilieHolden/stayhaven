@@ -6,7 +6,7 @@ type Crumb = {
   to?: string
 }
 
-export default function Breadcrumbs({ items }: { items: Crumb[] }) {
+const Breadcrumbs = ({ items }: { items: Crumb[] }) => {
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex min-w-0 flex-wrap items-center gap-1.5 text-sm text-text-muted">
@@ -41,3 +41,5 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
     </nav>
   )
 }
+
+export default Breadcrumbs

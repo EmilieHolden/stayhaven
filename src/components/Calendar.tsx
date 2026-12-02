@@ -9,7 +9,7 @@ type CalendarProps = {
   onChange: (range: DateRange | undefined) => void
 }
 
-export default function Calendar({ bookings, value, onChange }: CalendarProps) {
+const Calendar = ({ bookings, value, onChange }: CalendarProps) => {
   const booked = bookings.map((booking) => ({
     from: new Date(booking.dateFrom),
     to: new Date(booking.dateTo),
@@ -62,3 +62,5 @@ export default function Calendar({ bookings, value, onChange }: CalendarProps) {
     />
   )
 }
+
+export default Calendar

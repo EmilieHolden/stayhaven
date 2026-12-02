@@ -7,7 +7,7 @@ type ListOptions = {
   signal?: AbortSignal
 }
 
-export function getVenues({ page = 1, limit = 12, signal }: ListOptions = {}) {
+export const getVenues = ({ page = 1, limit = 12, signal }: ListOptions = {}) => {
   const params = new URLSearchParams({
     page: String(page),
     limit: String(limit),
@@ -17,10 +17,10 @@ export function getVenues({ page = 1, limit = 12, signal }: ListOptions = {}) {
   return apiFetch<Venue[]>(`/holidaze/venues?${params}`, { signal })
 }
 
-export function searchVenues(
+export const searchVenues = (
   query: string,
   { page = 1, limit = 12, signal }: ListOptions = {}
-) {
+) => {
   const params = new URLSearchParams({
     q: query,
     page: String(page),
@@ -29,7 +29,7 @@ export function searchVenues(
   return apiFetch<Venue[]>(`/holidaze/venues/search?${params}`, { signal })
 }
 
-export function getVenue(id: string, signal?: AbortSignal) {
+export const getVenue = (id: string, signal?: AbortSignal) => {
   const params = new URLSearchParams({ _owner: "true", _bookings: "true" })
   return apiFetch<Venue>(`/holidaze/venues/${id}?${params}`, { signal })
 }
@@ -45,20 +45,20 @@ export type VenueInput = {
   location: { address: string; city: string; zip: string; country: string }
 }
 
-export function createVenue(venue: VenueInput) {
+export const createVenue = (venue: VenueInput) => {
   return apiFetch<Venue>("/holidaze/venues", {
     method: "POST",
     body: JSON.stringify(venue),
   })
 }
 
-export function updateVenue(id: string, venue: VenueInput) {
+export const updateVenue = (id: string, venue: VenueInput) => {
   return apiFetch<Venue>(`/holidaze/venues/${id}`, {
     method: "PUT",
     body: JSON.stringify(venue),
   })
 }
 
-export function deleteVenue(id: string) {
+export const deleteVenue = (id: string) => {
   return apiFetch<null>(`/holidaze/venues/${id}`, { method: "DELETE" })
 }

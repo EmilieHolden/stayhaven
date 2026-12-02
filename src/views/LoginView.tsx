@@ -6,7 +6,7 @@ import { login } from "../api/auth"
 import { useAuth } from "../context/useAuth"
 import Button from "../components/Button"
 
-export default function LoginView() {
+const LoginView = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const { saveUser } = useAuth()
@@ -16,7 +16,7 @@ export default function LoginView() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const from: string = location.state?.from ?? "/"
 
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
     const email = String(formData.get("email") ?? "").trim()
@@ -99,3 +99,5 @@ export default function LoginView() {
     </section>
   )
 }
+
+export default LoginView

@@ -20,12 +20,14 @@ import Breadcrumbs from "../components/Breadcrumbs"
 
 type Status = "loading" | "success" | "error"
 
-export default function VenueView() {
+const VenueView = () => {
   const { id = "" } = useParams()
   return <VenueDetails key={id} id={id} />
 }
 
-function VenueDetails({ id }: { id: string }) {
+export default VenueView
+
+const VenueDetails = ({ id }: { id: string }) => {
   const [venue, setVenue] = useState<Venue | null>(null)
   const [status, setStatus] = useState<Status>("loading")
   const [error, setError] = useState("")
@@ -277,7 +279,7 @@ type BookingFormProps = {
   onBooked: (booking: Booking) => void
 }
 
-function BookingForm({ venue, onBooked }: BookingFormProps) {
+const BookingForm = ({ venue, onBooked }: BookingFormProps) => {
   const { user } = useAuth()
   const location = useLocation()
   const [range, setRange] = useState<DateRange | undefined>()
@@ -292,7 +294,7 @@ function BookingForm({ venue, onBooked }: BookingFormProps) {
       : 0
   const total = nights * venue.price
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
     const guests = Number(new FormData(form).get("guests"))
@@ -317,7 +319,7 @@ function BookingForm({ venue, onBooked }: BookingFormProps) {
       venueId: venue.id,
     })
   }
-  async function confirmBooking() {
+  const confirmBooking = async () => {
     if (!pendingBooking) return
     setIsSubmitting(true)
     try {

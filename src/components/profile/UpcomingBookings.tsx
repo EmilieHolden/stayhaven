@@ -6,7 +6,7 @@ import { differenceInCalendarDays, format } from "date-fns"
 
 type Status = "loading" | "success" | "error"
 
-export default function UpcomingBookings({ name }: { name: string }) {
+const UpcomingBookings = ({ name }: { name: string }) => {
   const [bookings, setBookings] = useState<BookingWithVenue[]>([])
   const [status, setStatus] = useState<Status>("loading")
   const [error, setError] = useState("")
@@ -123,3 +123,5 @@ export default function UpcomingBookings({ name }: { name: string }) {
     </section>
   )
 }
+
+export default UpcomingBookings

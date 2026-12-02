@@ -5,7 +5,7 @@ import { useState, type SubmitEvent } from "react"
 import FormField from "../FormField"
 import Button from "../Button"
 
-export default function AvatarForm({ onDone }: { onDone: () => void }) {
+const AvatarForm = ({ onDone }: { onDone: () => void }) => {
   const { user, saveUser } = useAuth()
   const [error, setError] = useState("")
   const [formError, setFormError] = useState("")
@@ -13,7 +13,7 @@ export default function AvatarForm({ onDone }: { onDone: () => void }) {
 
   if (!user) return null
 
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!user) return
 
@@ -78,3 +78,5 @@ export default function AvatarForm({ onDone }: { onDone: () => void }) {
     </form>
   )
 }
+
+export default AvatarForm

@@ -39,7 +39,7 @@ const userItems: NavItem[] = [
   { to: "/about", label: "About", icon: Info },
 ]
 
-export default function Header() {
+const Header = () => {
   const { user, logout } = useAuth()
 
   const items = user ? userItems : guestItems
@@ -98,3 +98,5 @@ export default function Header() {
     </>
   )
 }
+
+export default Header
