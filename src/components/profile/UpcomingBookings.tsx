@@ -4,7 +4,7 @@ import { getProfileBookings, type BookingWithVenue } from "../../api/profiles"
 import { ButtonLink } from "../Button"
 import { differenceInCalendarDays, format } from "date-fns"
 
-type Status = "loading" | "success" | "error"
+import type { Status } from "../../types/status"
 
 const UpcomingBookings = ({ name }: { name: string }) => {
   const [bookings, setBookings] = useState<BookingWithVenue[]>([])

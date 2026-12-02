@@ -15,7 +15,7 @@ import { formatPrice } from "../../utils/format"
 import VenueForm from "../VenueForm"
 import Dialog from "../Dialog"
 
-type Status = "loading" | "success" | "error"
+import type { Status } from "../../types/status"
 
 const ManagerVenues = ({ name }: { name: string }) => {
   const [venues, setVenues] = useState<VenueWithBookings[]>([])

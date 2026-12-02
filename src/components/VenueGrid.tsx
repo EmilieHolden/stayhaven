@@ -5,7 +5,7 @@ import type { PaginationMeta } from "../api/client"
 import type { Venue } from "../types/venue"
 import Button from "./Button"
 
-type Status = "loading" | "success" | "error"
+import type { Status } from "../types/status"
 
 const VenueGrid = ({ query }: { query: string }) => {
   const [venues, setVenues] = useState<Venue[]>([])

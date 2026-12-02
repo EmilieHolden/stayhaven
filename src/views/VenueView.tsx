@@ -18,7 +18,7 @@ import Dialog from "../components/Dialog"
 import { format, differenceInCalendarDays } from "date-fns"
 import Breadcrumbs from "../components/Breadcrumbs"
 
-type Status = "loading" | "success" | "error"
+import type { Status } from "../types/status"
 
 const VenueView = () => {
   const { id = "" } = useParams()
