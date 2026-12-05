@@ -48,15 +48,13 @@ const AboutView = () => {
         <p className="font-arapey text-2xl md:text-3xl">
           Ready to find your next stay?
         </p>
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink
-            to="/"
-            variant="accent"
-            className="focus-visible:outline-text-inverse"
-          >
-            Browse stays
-          </ButtonLink>
-        </div>
+        <ButtonLink
+          to="/"
+          variant="accent"
+          className="w-full focus-visible:outline-text-inverse"
+        >
+          Browse stays
+        </ButtonLink>
       </div>
     </section>
   )
