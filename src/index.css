@@ -82,7 +82,7 @@
   --color-sand-900: #2f2a28;
   --color-sand-950: #1d1916;
 
-  /* ---------- Semantic tokens ---------- MÅ REVIDERES*/
+  /* ---------- Semantic tokens ---------- */
   --color-background: #fff;
   --color-surface: #fff;
   --color-border: var(--color-sand-200);

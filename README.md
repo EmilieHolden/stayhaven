@@ -1,6 +1,6 @@
 # Holidaze
 
-![Holidaze front page](public/images/screenshot-home.png)
+![Holidaze front page](docs/screenshot-home.png)
 
 Holidaze is a holiday accommodation booking site. Travellers can browse and search venues, check availability and book a stay. Venue managers can list their venues, keep them up to date and see upcoming bookings.
 
@@ -8,8 +8,8 @@ Built as **Project Exam 2** at Noroff, Front-end Development.
 
 ## Links
 
-- **Live site:** [[link to Netlify](https://holidaze-eh.netlify.app/)]
-- **Figma style guide and design:** [[link](https://www.figma.com/design/XyobXQ3CgdyVu69bHPe2bz/Exam-project-2?node-id=0-1&t=0IqaZ2te3geAv5Rr-1)]
+- [Live site on Netlify](https://holidaze-eh.netlify.app/)
+- [Figma style guide and design](https://www.figma.com/design/...)
 
 ## Features
 
@@ -52,14 +52,14 @@ Built as **Project Exam 2** at Noroff, Front-end Development.
 
 ### Prerequisites
 
-- Node.js [version you use, e.g. 22] or newer
-- A Noroff API key ([how to create one](https://docs.noroff.dev/docs/v2/auth/api-key))
+- Node.js 22.13 or newer
+- A Noroff API key ([how to create a Noroff API key](https://docs.noroff.dev/docs/v2/auth/api-key))
 
 ### Installation
 
 ```bash
-git clone [repo URL]
-cd [repo folder]
+git clone https://github.com/EmilieHolden/stayhaven.git
+cd stayhaven
 npm install
 ```
 
@@ -79,6 +79,7 @@ VITE_API_KEY=your-noroff-api-key
 | `npm run build`   | Type-check and build for production  |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint`    | Run ESLint                           |
+| `npm run test`    | Run the test with Vitest             |
 
 ## Project structure
 
@@ -112,9 +113,9 @@ The site is built to meet WCAG 2.2 AA:
 
 ## Credits
 
-- Image in hero section: (https://unsplash.com/photos/sunloungers-fronting-buildings-near-mountain-DGa0LQ0yDPc)
+- Image in hero section: [Unsplash](https://unsplash.com/photos/sunloungers-fronting-buildings-near-mountain-DGa0LQ0yDPc)
 - Fonts: [Arapey and Work Sans from Google Fonts](https://fonts.google.com/)
 
 ## Author
 
-Emilie Holden – (https://github.com/EmilieHolden)
+Emilie Holden – [GitHub](https://github.com/EmilieHolden)
