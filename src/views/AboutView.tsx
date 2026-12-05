@@ -51,7 +51,7 @@ const AboutView = () => {
         <ButtonLink
           to="/"
           variant="accent"
-          className="w-full focus-visible:outline-text-inverse"
+          className="w-full md:w-fit focus-visible:outline-text-inverse"
         >
           Browse stays
         </ButtonLink>
