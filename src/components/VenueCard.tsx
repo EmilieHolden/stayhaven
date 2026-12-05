@@ -2,12 +2,7 @@ import { useState } from "react"
 import { Link } from "react-router"
 import type { Venue } from "../types/venue"
 import Rating from "./Rating"
-
-const priceFormatter = new Intl.NumberFormat("nb-NO", {
-  style: "currency",
-  currency: "NOK",
-  maximumFractionDigits: 0,
-})
+import { formatPrice } from "../utils/format"
 
 const getFacilities = (meta: Venue["meta"]) => {
   const facilities = []
@@ -71,10 +66,8 @@ const VenueCard = ({ venue }: { venue: Venue }) => {
         <p className="text-sm text-text-muted">{details}</p>
 
         <p className="mt-1 text-text">
-          <span className="font-semibold">
-            {priceFormatter.format(venue.price)}
-          </span>{" "}
-          / night
+          <span className="font-semibold">{formatPrice(venue.price)}</span> /
+          night
         </p>
       </div>
     </article>
