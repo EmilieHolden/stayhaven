@@ -56,13 +56,6 @@ const AboutView = () => {
           >
             Browse stays
           </ButtonLink>
-          <ButtonLink
-            to="/register"
-            variant="secondary"
-            className="border-text-inverse text-text-inverse hover:bg-text-inverse hover:text-primary focus-visible:outline-text-inverse"
-          >
-            Create an account
-          </ButtonLink>
         </div>
       </div>
     </section>
