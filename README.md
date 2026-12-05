@@ -79,7 +79,7 @@ VITE_API_KEY=your-noroff-api-key
 | `npm run build`   | Type-check and build for production  |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint`    | Run ESLint                           |
-| `npm run test`    | Run the test with Vitest             |
+| `npm run test`    | Run the tests with Vitest             |
 
 ## Project structure
 
