@@ -69,19 +69,6 @@
   --color-garnet-900: #501400;
   --color-garnet-950: #350900;
 
-  /* ---------- Dust (cool neutral) ---------- */
-  --color-dust-50: #f7f7f7;
-  --color-dust-100: #e9eeed;
-  --color-dust-200: #d4dbda;
-  --color-dust-300: #b8c4c2;
-  --color-dust-400: #9aa8a6;
-  --color-dust-500: #7e8d8b;
-  --color-dust-600: #6f7d7b;
-  --color-dust-700: #4c5857;
-  --color-dust-800: #384241;
-  --color-dust-900: #232d2b;
-  --color-dust-950: #131b1b;
-
   /* ---------- Sand (warm neutral) ---------- */
   --color-sand-50: #fbf7f2;
   --color-sand-100: #f1ece8;
@@ -95,19 +82,6 @@
   --color-sand-900: #2f2a28;
   --color-sand-950: #1d1916;
 
-  /* ---------- Blue (info)  ---------- */
-  --color-blue-50: #f1f8ff;
-  --color-blue-100: #dff0ff;
-  --color-blue-200: #bfddf9;
-  --color-blue-300: #9ac7ee;
-  --color-blue-400: #77abd8;
-  --color-blue-500: #588fbc;
-  --color-blue-600: #3d74a0;
-  --color-blue-700: #275981;
-  --color-blue-800: #164264;
-  --color-blue-900: #072d4a;
-  --color-blue-950: #031c31;
-
   /* ---------- Semantic tokens ---------- MÅ REVIDERES*/
   --color-background: #fff;
   --color-surface: #fff;
@@ -120,7 +94,6 @@
   --color-text-placeholder: var(--color-sand-600);
   --color-text-inverse: var(--color-sand-50);
   --color-text-inverse-muted: var(--color-copper-300);
-  --color-text-logo: var(--color-forest-900);
 
   --color-primary: var(--color-forest-900);
   --color-primary-hover: var(--color-forest-800);
@@ -143,10 +116,6 @@
   --color-success-border: var(--color-forest-300);
   --color-success-text: var(--color-forest-800);
 
-  --color-info-bg: var(--color-blue-50);
-  --color-info-border: var(--color-blue-300);
-  --color-info-text: var(--color-blue-800);
-
   --color-note-bg: var(--color-sand-50);
   --color-note-border: var(--color-sand-300);
   --color-note-text: var(--color-sand-950);
@@ -162,11 +131,6 @@
   button:not(:disabled):not([aria-disabled="true"]),
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
-  }
-
-  .logo {
-    font-family: var(--font-aboreto);
-    color: var(--color-text-logo);
   }
 
   h1,
